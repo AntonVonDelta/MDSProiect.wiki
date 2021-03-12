@@ -1,11 +1,24 @@
+## Main logic
+- Chunked transfer of data
+- Every scene command (move,rotate,etc.) will be performed by a separate get request
+  - The response of those request will hint about the state of the connection: 
+    - `200` `Success` means the connection is alive and the cookie has not expired
+    - `404` `Not found` means the cookie id was no longer valid/found on the server. A new session is required
+- The video feed will be provided by a back-channel for realtime. This connection will use chunked messages from the server. The images themselves can be chunked or they will be integrally sent.
+- The requests made by the client are identified by the server based on a cookie. This cookie will expire after a period of inactivity.
+
 ## The server side accepts the following requests:
 ### Login/Identification
 - `/login`
   - This is used by the client to receive a new cookie from the server and to initiate the graphics on the server side. Without this cookie no other request made by the client can succeed. 
-  - After a period of inactivity the cookie WILL expire on the server side. This will invalidate any other new requests performed by the client. The client should acquire a new cookie by calling again `/login`
+  - After a period of inactivity the cookie *WILL* expire on the server side. This will invalidate any other new requests performed by the client. The client should acquire a new cookie by calling again `/login`
 
 ### Scene rendering
 - `/move?direction={direction}&amount={amount}`
   - `direction` has the following possible values:
     - `0` -> pozitive `Z axis`
     - `1` -> negative `Z axis`
+    - `2` -> positive `X Axis`
+    - `3` -> negative `X Axis`
+    - `4` -> positive `Y Axis`
+    - `5` -> negative `Y Axis`
