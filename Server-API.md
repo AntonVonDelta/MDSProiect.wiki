@@ -30,5 +30,5 @@
     - `1` -> rotation around `X Axis`
   - `amount` A positive value means a counter clockwise rotation around the given axis
     
-- `/load?obj={data}`
+- `/load` with body `{data}`
   - `data` is of string type and contains the description of 3D object. The format of the object should be the same as of the `.obj` file format. Details [here](https://www.cs.cmu.edu/~mbz/personal/graphics/obj.html)
