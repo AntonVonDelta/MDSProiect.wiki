@@ -30,7 +30,7 @@
   - `direction` has the following values and meanings:
     - `0` -> rotation around `Y Axis` aka to the left/right
     - `1` -> rotation around `X Axis`
-  - `amount` A positive value means a counter clockwise rotation around the given axis
+  - `amount` A positive value means a counter clockwise rotation around the given axis. In Degrees.
     
 - `/load` with body `{data}`
   - `data` is of string type and contains the description of 3D object. The format of the object should be the same as of the `.obj` file format. Details [here](https://www.cs.cmu.edu/~mbz/personal/graphics/obj.html)
