@@ -7,7 +7,7 @@
 - The video feed will be provided by a back-channel for realtime. This connection will use chunked messages from the server. The images themselves can be chunked or they will be integrally sent.
 - The requests made by the client are identified by the server based on a cookie. This cookie will expire after a period of inactivity.
 
-## The server side accepts the following requests:
+## Server side accepted requests
 ### Login/Identification
 - `/login`
   - This is used by the client to receive a new cookie from the server and to initiate the graphics on the server side. Without this cookie no other request made by the client can succeed. 
