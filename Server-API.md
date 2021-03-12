@@ -1,6 +1,6 @@
 ## Main logic
-- Chunked transfer of data
-- Every scene command (move,rotate,etc.) will be performed by a separate get request
+- `Chunked transfer` of video feed data
+- Every scene command (`move`,`rotate`,etc.) will be performed by a separate `get request`
   - The response of those request will hint about the state of the connection: 
     - `200` `Success` means the connection is alive and the cookie has not expired
     - `404` `Not found` means the cookie id was no longer valid/found on the server. A new session is required
@@ -13,7 +13,7 @@
   - This is used by the client to receive a new cookie from the server and to initiate the graphics on the server side. Without this cookie no other request made by the client can succeed. 
   - After a period of inactivity the cookie *WILL* expire on the server side. This will invalidate any other new requests performed by the client. The client should acquire a new cookie by calling again `/login`
 
-### Scene rendering
+### Scene rendering API
 - `/move?direction={direction}&amount={amount}`
   - `direction` has the following possible values:
     - `0` -> pozitive `Z axis`
@@ -22,3 +22,13 @@
     - `3` -> negative `X Axis`
     - `4` -> positive `Y Axis`
     - `5` -> negative `Y Axis`
+  - `amount` specifies the amount of units to move on the given axis
+
+- `/rotate?direction={direction}&amount={amount}`
+  - `direction` has the following values and meanings:
+    - `0` -> rotation around `Y Axis` aka to the left/right
+    - `1` -> rotation around `X Axis`
+  - `amount` A positive value means a counter clockwise rotation around the given axis
+    
+- `/load?obj={data}`
+  - `data` is of string type and contains the description of 3D object. The format of the object should be the same as of the `.obj` file format. Details [here](https://www.cs.cmu.edu/~mbz/personal/graphics/obj.html)
