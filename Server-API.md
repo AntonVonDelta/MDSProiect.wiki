@@ -8,6 +8,8 @@
 - The requests made by the client are identified by the server based on a cookie. This cookie will expire after a period of inactivity.
 
 ## Server side accepted requests
+Unless otherwise stated, all requests described will be available at the `/api` path.
+
 ### Login/Identification
 - `/login`
   - This is used by the client to receive a new cookie from the server and to initiate the graphics on the server side. Without this cookie no other request made by the client can succeed. 
