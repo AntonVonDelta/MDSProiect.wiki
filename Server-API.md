@@ -13,9 +13,10 @@ Unless otherwise stated, all requests described will be available at the `/api` 
 ### Login/Identification
 - `/login`
   - This is used by the client to receive a new cookie from the server and to initiate the graphics on the server side. Without this cookie no other request made by the client can succeed. 
-  - After a period of inactivity the cookie *WILL* expire on the server side. This will invalidate any other new requests performed by the client. The client should acquire a new cookie by calling again `/login`
+  - The response given to this request will set the cookie on the browser *and* will be used as a realtime channel for the video feed. The data sent will be chunked in order to allow stremeable data.
+  - After a period of inactivity the cookie *WILL* expire on the server side. As a result this persistent connection will be closed. This will also invalidate any other new requests performed by the client. The client should acquire a new cookie by calling again `/login`
   - Http code `200` `Success` means the cookie has been succesfully allocated.
-  - Http code `409` `Conflict` means the server cannot produce a new cookie. In this situation the next request should be attempted in 3 seconds.
+  - Http code `409` `Conflict` means the server cannot produce a new cookie. In this situation the next request should be attempted after 3 seconds.
 
 ### Scene rendering API
 - `/move?direction={direction}&amount={amount}`
@@ -37,4 +38,4 @@ Unless otherwise stated, all requests described will be available at the `/api` 
 - `/load` with body `{data}`
   - `data` is of string type and contains the description of 3D object. The format of the object should be the same as of the `.obj` file format. Details [here](https://www.cs.cmu.edu/~mbz/personal/graphics/obj.html)
   - Http code `200` means success, the object is valid and loaded
-  - Http code `422` `Unprocessable failure` means the data is malformed
+  - Http code `422` `Unprocessable failure` means the data is malformed. The body will contain the error which can be shown to the user.
