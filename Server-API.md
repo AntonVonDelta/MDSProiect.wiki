@@ -17,6 +17,7 @@ Unless otherwise stated, all requests described will be available at the `/api` 
   - After a period of inactivity the cookie *WILL* expire on the server side. As a result this persistent connection will be closed. This will also invalidate any other new requests performed by the client. The client should acquire a new cookie by calling again `/login`
   - Http code `200` `Success` means the cookie has been succesfully allocated and video fees has started.
   - Http code `409` `Conflict` means the server cannot produce a new cookie. In this situation the next request should be attempted after 3 seconds.
+  - No `404` `Not Found` http error code will *not* be returned.
 
 ### Scene rendering API
 - `/move?direction={direction}&amount={amount}`
@@ -39,3 +40,4 @@ Unless otherwise stated, all requests described will be available at the `/api` 
   - `data` is of string type and contains the description of 3D object. The format of the object should be the same as of the `.obj` file format. Details [here](https://www.cs.cmu.edu/~mbz/personal/graphics/obj.html)
   - Http code `200` means success, the object is valid and loaded
   - Http code `422` `Unprocessable failure` means the data is malformed. The body will contain the error which can be shown to the user.
+  - Http code `404` will be returned with the usual meaning
