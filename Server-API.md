@@ -18,7 +18,7 @@ Unless otherwise stated, all requests described will be available at the `/api` 
   - After a period of inactivity the cookie *WILL* expire on the server side. As a result this persistent connection will be closed. This will also invalidate any other new requests performed by the client. The client should acquire a new cookie by calling again `/login`
   - Http code `200` `Success` means the cookie has been succesfully allocated and video fees has started.
   - Http code `409` `Conflict` means the server cannot produce a new cookie. In this situation the next request should be attempted after 3 seconds.
-  - No `404` `Not Found` http error code will *not* be returned.
+  - `404` `Not Found` http error code will *not* be returned.
 
 ### Scene rendering API
 - `/move?direction={direction}&amount={amount}`
