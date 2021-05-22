@@ -15,7 +15,7 @@ Unless otherwise stated, all requests described will be available at the `/api` 
 - `/login`
   - This is used by the client to receive a new cookie from the server and to initiate the graphics on the server side. Without this cookie no other request made by the client can succeed. 
   - The response given to this request will set the cookie on the browser *and* will be used as a realtime channel for the video feed. The data sent will be chunked in order to allow streamable video.
-  - The response header will contain the dimensions of the video streams in `width` and `height` terms. This are not changeable or updatable. The resize will be performed by the client by other means. The video area offered by the server will suffice for a decent quality image for any size of the end canvas.
+  - The response header will contain the dimensions of the video streams in `width` and `height` terms named `X-Image-Width` and `X-Image-Height`. This are not changeable or updatable. The resize will be performed by the client by other means. The video area offered by the server will suffice for a decent quality image for any size of the end canvas.
   - After a period of inactivity the cookie *WILL* expire on the server side. As a result this persistent connection will be closed. This will also invalidate any other new requests performed by the client. The client should acquire a new cookie by calling again `/login`
   - Http code `200` `Success` means the cookie has been succesfully allocated and video fees has started.
   - Http code `409` `Conflict` means the server cannot produce a new cookie. In this situation the next request should be attempted after 3 seconds.
