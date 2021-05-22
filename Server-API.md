@@ -4,6 +4,7 @@
   - The response of those request will hint about the state of the connection: 
     - `200` `Success` means the connection is alive and the cookie has not expired
     - `404` `Not found` means the cookie id was no longer valid/found on the server. A new session is required
+    - `500` `Internal Server Error` means an error/exception occured on the server side. The body contains the error.
 - The video feed will be provided by a back-channel for realtime. This connection will use chunked messages from the server. The images themselves can be chunked or they will be integrally sent.
 - The requests made by the client are identified by the server based on a cookie. This cookie will expire after a period of inactivity.
 
